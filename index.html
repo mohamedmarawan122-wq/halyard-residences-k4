@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Halyard Residences — Twelve floors above the Mediterranean</title>
+<meta name="description" content="Forty-eight sea-facing residences on the Alexandria corniche. Choose your floor.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3eee6;--ink:#1d2427;--mute:#6e7476;--line:#d8d0c3;--sea:#2f5d6b;--sand:#e8dfd0;--clay:#b5653f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.65 'DM Sans',system-ui,sans-serif}
+.fr{font-family:'Fraunces',Georgia,serif;font-weight:300}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}a{color:inherit;text-decoration:none}
+nav{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:22px 44px;color:#fff;transition:.4s}
+nav.solid{background:rgba(243,238,230,.92);backdrop-filter:blur(10px);color:var(--ink);padding:14px 44px;border-bottom:1px solid var(--line)}
+nav .lg{font:400 24px 'Fraunces',Georgia,serif;letter-spacing:.01em}
+nav ul{display:flex;gap:34px;list-style:none;font-size:13px}
+.res{border:1px solid currentColor;padding:9px 18px;border-radius:40px;font-size:13px}
+.hero{position:relative;height:100vh;min-height:600px;overflow:hidden;color:#fff;display:flex;align-items:flex-end}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,25,30,.35),transparent 35%,rgba(15,25,30,.62))}
+.hero .t{position:relative;z-index:2;padding:0 44px 8vh;width:100%;display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.hero h1{font:300 clamp(46px,7.4vw,118px)/.95 'Fraunces',Georgia,serif;max-width:900px}
+.hero h1 em{font-style:italic}
+.hero p{max-width:320px;font-size:14px;opacity:.92}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.facts div{padding:44px;border-right:1px solid var(--line)}.facts div:last-child{border:0}
+.facts b{display:block;font:300 52px/1 'Fraunces',Georgia,serif}
+.facts span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+/* fly-through */
+.fly{height:420vh;position:relative}
+.fly .stick{position:sticky;top:0;height:100vh;overflow:hidden;background:#111}
+.fly .ly{position:absolute;inset:0;will-change:transform,opacity}
+.fly .ly img{width:100%;height:100%;object-fit:cover}
+.fly .cap{position:absolute;left:44px;bottom:12vh;z-index:5;color:#fff;max-width:520px}
+.fly .cap small{font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.85}
+.fly .cap h2{font:300 clamp(34px,4.6vw,66px)/1.02 'Fraunces',Georgia,serif;margin-top:10px;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.fly .st{position:absolute;inset:auto 0 0 0;height:50%;background:linear-gradient(0deg,rgba(10,18,22,.65),transparent);z-index:3;pointer-events:none}
+.fly .prog{position:absolute;right:44px;top:50%;transform:translateY(-50%);z-index:6;display:flex;flex-direction:column;gap:12px}
+.fly .prog i{width:2px;height:34px;background:rgba(255,255,255,.35);display:block}
+.fly .prog i.on{background:#fff}
+.cap-s{position:absolute;left:44px;bottom:12vh;opacity:0;transition:opacity .6s}
+.cap-s.on{opacity:1}
+/* finder */
+.finder{display:grid;grid-template-columns:420px 1fr;min-height:100vh;border-top:1px solid var(--line)}
+.fl{padding:130px 44px 60px;border-right:1px solid var(--line);background:var(--sand)}
+.fl h2{font:300 clamp(34px,3.6vw,52px)/1.05 'Fraunces',Georgia,serif;margin:12px 0 30px}
+.eb{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.stack{display:flex;flex-direction:column-reverse;gap:3px}
+.fb{display:flex;justify-content:space-between;align-items:center;padding:10px 18px;border:1px solid var(--line);background:var(--bg);border-radius:30px 30px 4px 4px / 14px 14px 4px 4px;font-size:13px;transition:.25s;text-align:left}
+.fb:hover{background:#fff}.fb.on{background:var(--sea);color:#fff;border-color:var(--sea)}
+.fb.sold{opacity:.4;pointer-events:none;text-decoration:line-through}
+.fb small{font-size:11px;opacity:.7}
+.fr2{position:relative;display:flex;flex-direction:column}
+.fr2 .im{flex:1;min-height:52vh;position:relative;overflow:hidden}
+.fr2 .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s}
+.fr2 .info{padding:44px 54px;background:var(--bg);display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end;border-top:1px solid var(--line)}
+.info h3{font:300 44px/1 'Fraunces',Georgia,serif;margin:8px 0 10px}
+.info .g{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+.info .g b{display:block;font:400 22px 'Fraunces',Georgia,serif}.info .g span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.pill{display:inline-block;background:var(--sand);padding:4px 12px;border-radius:20px;font-size:12px;margin-right:6px}
+.btn{display:inline-block;background:var(--ink);color:#fff;padding:16px 30px;border-radius:40px;font-size:14px;transition:.3s;text-align:center}
+.btn:hover{background:var(--clay)}
+.btn.o{background:transparent;color:var(--ink);border:1px solid var(--ink)}.btn.o:hover{background:var(--ink);color:#fff}
+.price{font:300 34px 'Fraunces',Georgia,serif;margin-bottom:14px}
+/* interiors */
+.int{padding:140px 44px}
+.int h2{font:300 clamp(36px,5vw,76px)/1 'Fraunces',Georgia,serif;max-width:760px;margin:12px 0 60px}
+.ig{display:grid;grid-template-columns:1.5fr 1fr;gap:20px}
+.ig figure{overflow:hidden;position:relative}.ig img{width:100%;height:100%;object-fit:cover;display:block}
+.ig .a{grid-row:span 2}
+.ig figcaption{position:absolute;left:18px;bottom:14px;color:#fff;font-size:13px;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+.am{display:grid;grid-template-columns:1fr 1.2fr;min-height:70vh;border-top:1px solid var(--line)}
+.am img{width:100%;height:100%;object-fit:cover}
+.am .c{padding:90px 54px}.am h2{font:300 clamp(34px,4vw,56px)/1.05 'Fraunces',Georgia,serif;margin:12px 0 30px}
+.am li{list-style:none;padding:15px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between}
+.am li span:last-child{color:var(--mute)}
+footer{background:var(--ink);color:#d8d0c3;padding:90px 44px 44px}
+footer h2{font:300 clamp(40px,7vw,110px)/.95 'Fraunces',Georgia,serif;color:#fff;max-width:900px;margin-bottom:50px}
+footer .b{display:flex;justify-content:space-between;font-size:13px;opacity:.7;flex-wrap:wrap;gap:20px}
+/* reservation overlay */
+#ov{position:fixed;inset:0;z-index:60;background:var(--bg);display:none;grid-template-columns:1fr 1fr}
+#ov.on{display:grid;animation:in .5s ease}
+@keyframes in{from{opacity:0;transform:scale(1.02)}}
+#ov .l{position:relative;overflow:hidden}#ov .l img{width:100%;height:100%;object-fit:cover}
+#ov .l div{position:absolute;left:44px;bottom:44px;color:#fff;font:300 40px/1.05 'Fraunces',Georgia,serif;text-shadow:0 2px 20px rgba(0,0,0,.4)}
+#ov .r{padding:70px 64px;overflow:auto;position:relative}
+.steps{display:flex;gap:10px;margin-bottom:34px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.steps span.on{color:var(--ink);border-bottom:1px solid var(--ink)}
+.cx{position:absolute;top:26px;right:34px;font-size:13px;color:var(--mute)}
+#ov h3{font:300 42px/1.05 'Fraunces',Georgia,serif;margin-bottom:26px}
+.ul{display:flex;gap:16px;border:1px solid var(--line);padding:16px;margin-bottom:10px;align-items:center;background:#fff}
+.ul .n{font:300 34px 'Fraunces',Georgia,serif;min-width:62px}
+.ul div b{display:block;font-weight:500}.ul div span{font-size:13px;color:var(--mute)}
+.ul button{margin-left:auto;font-size:13px;color:var(--clay)}
+.sum{border-top:1px solid var(--ink);margin:22px 0;padding-top:16px}
+.sum div{display:flex;justify-content:space-between;padding:4px 0;color:var(--mute)}
+.sum .t{color:var(--ink);font:300 30px 'Fraunces',Georgia,serif}
+#ov label{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-top:16px}
+#ov input,#ov select{width:100%;padding:12px 0;border:0;border-bottom:1px solid var(--ink);background:transparent;font:inherit;outline:0}
+.stp{display:none}.stp.on{display:block}
+.note{font-size:13px;color:var(--mute);margin:16px 0}
+#ov .acts{display:flex;gap:12px;margin-top:26px}
+.ck{width:72px;height:72px;border-radius:50%;border:1px solid var(--sea);display:flex;align-items:center;justify-content:center;font:300 34px 'Fraunces',Georgia,serif;color:var(--sea);margin-bottom:24px}
+@media(max-width:860px){
+nav{padding:16px 20px}nav.solid{padding:12px 20px}nav ul{display:none}
+.hero .t{padding:0 20px 6vh;flex-direction:column;align-items:start;gap:18px}
+.facts{grid-template-columns:1fr 1fr}.facts div{padding:26px 20px;border-bottom:1px solid var(--line)}.facts b{font-size:38px}
+.fly .cap{left:20px;right:20px}.fly .prog{right:12px}
+.finder{grid-template-columns:1fr}.fl{padding:80px 20px 30px;border-right:0}
+.fr2 .info{grid-template-columns:1fr;padding:30px 20px}.fr2 .im{min-height:40vh}
+.int{padding:80px 20px}.ig{grid-template-columns:1fr}.ig .a{grid-row:auto}
+.am{grid-template-columns:1fr}.am .c{padding:50px 20px}.am img{height:46vh}
+footer{padding:60px 20px 30px}
+#ov{grid-template-columns:1fr;grid-template-rows:20vh 1fr}#ov .l div{font-size:26px;left:20px;bottom:16px}#ov .r{padding:30px 20px}
+}
+</style></head><body>
+<nav id="nv"><a class="lg" href="#top">Halyard</a><ul><li><a href="#fly">The tower</a></li><li><a href="#finder">Find your floor</a></li><li><a href="#int">Interiors</a></li></ul><button class="res" id="rb">Reservations (<span id="cnt">0</span>)</button></nav>
+
+<header class="hero" id="top"><img src="img/tower.webp" alt="Halyard tower at dusk on the Alexandria seafront">
+<div class="t"><h1>Twelve floors,<br>one <em>horizon.</em></h1><p>Forty-eight residences on the Alexandria corniche. Curved terraces, quiet stone, and the sea on every side that matters.</p></div></header>
+
+<div class="facts"><div><b>48</b><span>residences</span></div><div><b>12</b><span>floors</span></div><div><b>62–310</b><span>m² interiors</span></div><div><b>2028</b><span>handover</span></div></div>
+
+<section class="fly" id="fly"><div class="stick" id="stick">
+<div class="ly" id="l0"><img src="img/tower.webp" alt=""></div>
+<div class="ly" id="l1"><img src="img/up.webp" alt=""></div>
+<div class="ly" id="l2"><img src="img/living.webp" alt=""></div>
+<div class="ly" id="l3"><img src="img/view.webp" alt=""></div>
+<div class="st"></div>
+<div class="prog" id="prog"><i></i><i></i><i></i><i></i></div>
+<div class="cap-s cap" id="c0"><small>01 · Approach</small><h2>It rises from the rocks, not over them.</h2></div>
+<div class="cap-s cap" id="c1"><small>02 · The facade</small><h2>Every terrace curves toward the water.</h2></div>
+<div class="cap-s cap" id="c2"><small>03 · Inside</small><h2>Ceilings at 3.1 metres. Glass to the floor.</h2></div>
+<div class="cap-s cap" id="c3"><small>04 · The view</small><h2>The bay, from your own terrace.</h2></div>
+</div></section>
+
+<section class="finder" id="finder">
+<div class="fl"><div class="eb">Floor finder</div><h2>Choose your floor.</h2><div class="stack" id="stack"></div></div>
+<div class="fr2"><div class="im"><img id="fi1" src="img/view.webp" alt=""><img id="fi2" src="img/view.webp" alt="" style="opacity:0"></div>
+<div class="info"><div><div class="eb" id="fe">Floor 6</div><h3 id="ft"></h3><div id="fp"></div><div class="g"><div><b id="fa"></b><span>interior</span></div><div><b id="ft2"></b><span>terrace</span></div><div><b id="fb"></b><span>bedrooms</span></div></div></div>
+<div><div class="price" id="fpr"></div><button class="btn" id="fadd" style="width:100%">Reserve this residence</button><p class="note" id="fn"></p></div></div></div>
+</section>
+
+<section class="int" id="int"><div class="eb">Interiors</div><h2>Stone, oak and linen. Nothing that shouts.</h2>
+<div class="ig"><figure class="a"><img src="img/living.webp" alt="Living room"><figcaption>Living room, floor 8 residence</figcaption></figure><figure><img src="img/bed.webp" alt="Bedroom"><figcaption>Principal bedroom</figcaption></figure><figure><img src="img/view.webp" alt="Terrace"><figcaption>Terrace</figcaption></figure></div></section>
+
+<section class="am"><img src="img/pool.webp" alt="Rooftop pool"><div class="c"><div class="eb">The twelfth floor</div><h2>A pool that ends where the sea begins.</h2><ul><li><span>Rooftop infinity pool</span><span>22 m</span></li><li><span>Private beach steps</span><span>Level 0</span></li><li><span>Residents' lounge and library</span><span>Level 1</span></li><li><span>Underground parking</span><span>2 per unit</span></li></ul></div></section>
+
+<footer><h2>Walk the site with us.</h2><div class="b"><span>Sales gallery · Corniche, Alexandria · Daily 10 to 8</span><span>© 2026 Halyard Residences. Renders are illustrative.</span></div></footer>
+
+<div id="ov"><div class="l"><img id="ovi" src="img/tower.webp" alt=""><div>Hold your residence.<br>Decide in your own time.</div></div>
+<div class="r"><button class="cx" id="ocx">Close</button>
+<div class="steps"><span class="on" data-s="0">1 Selection</span><span data-s="1">2 Your details</span><span data-s="2">3 Confirm</span></div>
+<div class="stp on" id="s0"><h3>Your selection</h3><div id="ulist"></div>
+<div class="sum"><div><span>Total price</span><span id="stot"></span></div><div><span>Reservation deposit (2%)</span><span id="sdep"></span></div><div class="t"><span style="font:inherit">Due today</span><span id="sdue"></span></div></div>
+<p class="note">The deposit holds your residence for 14 days and is fully refundable until the contract is signed.</p>
+<div class="acts"><button class="btn o" id="more">Keep browsing</button><button class="btn" id="nx1">Continue</button></div></div>
+<div class="stp" id="s1"><h3>Your details</h3><form id="f"><label>Full name</label><input name="n" required><label>Phone</label><input name="p" required><label>Email</label><input name="e" type="email" required><label>Preferred viewing</label><select name="v"><option>This week, sales gallery</option><option>Next week, sales gallery</option><option>Video call</option></select>
+<div class="acts"><button type="button" class="btn o" id="bk">Back</button><button class="btn" type="submit">Place reservation</button></div></form></div>
+<div class="stp" id="s2"><div class="ck">✓</div><h3 id="cth">Reserved.</h3><p id="ctp" style="color:var(--mute);max-width:420px"></p><div class="acts"><button class="btn" id="cdn">Back to Halyard</button></div></div>
+</div></div>
+
+<script>
+const $=s=>document.querySelector(s),fmt=n=>'EGP '+n.toLocaleString('en-US');
+const types=[['Studio',62,0,12],['One bedroom',88,1,18],['One bedroom + study',104,1,24],['Two bedroom',142,2,32],['Two bedroom corner',168,2,44],['Three bedroom',205,3,52],['Three bedroom corner',238,3,60],['Penthouse',310,4,120]];
+const U=[];for(let f=2;f<=12;f++){const k=f===12?7:Math.min(6,Math.floor((f-2)*.65));const t=types[k];const price=Math.round((t[1]*(52000+f*2600))/10000)*10000;U.push({f,t:t[0],a:t[1],b:t[2],ter:t[3],price,sold:[3,7].includes(f),img:f>9?'img/view.webp':f>5?'img/living.webp':'img/bed.webp',view:f<5?'Garden and sea':f<9?'Open sea':'Panoramic sea'})}
+let cur=U[4],res=JSON.parse(localStorage.getItem('hal-res')||'[]');
+$('#stack').innerHTML=U.map(u=>`<button class="fb ${u.sold?'sold':''}" data-f="${u.f}"><span>Floor ${u.f}</span><small>${u.sold?'Sold':u.t}</small></button>`).join('');
+let front=1;
+function show(u){cur=u;document.querySelectorAll('.fb').forEach(b=>b.classList.toggle('on',+b.dataset.f===u.f));
+$('#fe').textContent='Floor '+u.f;$('#ft').textContent=u.t;$('#fp').innerHTML=`<span class="pill">${u.view}</span><span class="pill">${u.f>9?'Double height terrace':'Wraparound terrace'}</span>`;
+$('#fa').textContent=u.a+' m²';$('#ft2').textContent=u.ter+' m²';$('#fb').textContent=u.b||'Studio';$('#fpr').textContent=fmt(u.price);
+const inn=res.some(r=>r===u.f);$('#fadd').textContent=inn?'In your reservation':'Reserve this residence';$('#fn').textContent='2% deposit, refundable for 14 days.';
+const a=front?$('#fi2'):$('#fi1'),b=front?$('#fi1'):$('#fi2');a.src=u.img;a.style.opacity=1;b.style.opacity=0;front=1-front}
+$('#stack').onclick=e=>{const b=e.target.closest('.fb');if(b)show(U.find(u=>u.f===+b.dataset.f))};
+show(cur);
+$('#fadd').onclick=()=>{if(!res.includes(cur.f)){res.push(cur.f);sv()}openOv(0)};
+function sv(){localStorage.setItem('hal-res',JSON.stringify(res));rend()}
+function rend(){$('#cnt').textContent=res.length;const L=res.map(f=>U.find(u=>u.f===f));
+$('#ulist').innerHTML=L.length?L.map(u=>`<div class="ul"><div class="n">${u.f}</div><div><b>${u.t}</b><span>${u.a} m² · ${u.view}</span></div><button data-rm="${u.f}">Remove</button></div>`).join(''):'<p class="note">Nothing selected yet.</p>';
+const t=L.reduce((a,u)=>a+u.price,0);$('#stot').textContent=fmt(t);$('#sdep').textContent=fmt(Math.round(t*.02));$('#sdue').textContent=fmt(Math.round(t*.02));$('#nx1').disabled=!L.length;$('#nx1').style.opacity=L.length?1:.4}
+$('#ulist').onclick=e=>{const f=e.target.dataset.rm;if(f){res=res.filter(x=>x!==+f);sv();show(cur)}};
+function step(n){document.querySelectorAll('.stp').forEach((s,i)=>s.classList.toggle('on',i===n));document.querySelectorAll('.steps span').forEach((s,i)=>s.classList.toggle('on',i===n))}
+function openOv(n){rend();step(n);$('#ov').classList.add('on')}
+$('#rb').onclick=()=>openOv(0);$('#ocx').onclick=()=>$('#ov').classList.remove('on');$('#more').onclick=()=>$('#ov').classList.remove('on');
+$('#nx1').onclick=()=>{if(res.length)step(1)};$('#bk').onclick=()=>step(0);
+$('#f').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target),id='HY-'+Math.floor(1000+Math.random()*9000);
+const o=JSON.parse(localStorage.getItem('hal-orders')||'[]');o.push({id,n:d.get('n'),p:d.get('p'),e:d.get('e'),v:d.get('v'),floors:res,t:Date.now()});localStorage.setItem('hal-orders',JSON.stringify(o));
+$('#cth').textContent='Reserved, '+d.get('n').split(' ')[0]+'.';$('#ctp').textContent='Reference '+id+'. Our sales team will call '+d.get('p')+' to arrange your viewing ('+d.get('v').toLowerCase()+') and send the deposit details to '+d.get('e')+'.';
+res=[];sv();show(cur);step(2);e.target.reset()};
+$('#cdn').onclick=()=>{$('#ov').classList.remove('on');scrollTo(0,0)};
+rend();
+/* nav + fly */
+const nv=$('#nv'),fly=$('#fly'),L=[0,1,2,3].map(i=>$('#l'+i)),C=[0,1,2,3].map(i=>$('#c'+i)),P=[...$('#prog').children];
+const cl=(x,a,b)=>Math.max(0,Math.min(1,(x-a)/(b-a)));
+function tick(){nv.classList.toggle('solid',scrollY>innerHeight*.8);
+const r=fly.getBoundingClientRect(),p=cl(-r.top,0,r.height-innerHeight)*4;
+L.forEach((el,i)=>{const lp=p-i;let o=1,s=1;if(i>0)o=cl(lp,-.25,.15);if(i<3)o=Math.min(o,1-cl(lp,.85,1.1));
+s=1+Math.max(0,lp+.2)*.14;if(i>0&&lp<0)s=1.02;el.style.opacity=o;el.style.transform=`scale(${s.toFixed(3)})`;el.style.zIndex=i});
+const a=Math.min(3,Math.floor(p));C.forEach((c,i)=>c.classList.toggle('on',i===a&&r.top<=0&&r.bottom>innerHeight*.5));P.forEach((d,i)=>d.classList.toggle('on',i<=a))}
+addEventListener('scroll',tick,{passive:true});tick();
+</script></body></html>
