@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Halyard Residences — Twelve floors above the Mediterranean</title>
 <meta name="description" content="Forty-eight sea-facing residences on the Alexandria corniche. Choose your floor.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="data:,"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f3eee6;--ink:#1d2427;--mute:#6e7476;--line:#d8d0c3;--sea:#2f5d6b;--sand:#e8dfd0;--clay:#b5653f}
@@ -12,7 +12,7 @@ body{background:var(--bg);color:var(--ink);font:400 15px/1.65 'DM Sans',system-u
 .fr{font-family:'Fraunces',Georgia,serif;font-weight:300}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}a{color:inherit;text-decoration:none}
 nav{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:22px 44px;color:#fff;transition:.4s}
-nav.solid{background:rgba(243,238,230,.92);backdrop-filter:blur(10px);color:var(--ink);padding:14px 44px;border-bottom:1px solid var(--line)}
+nav.solid{background:rgba(243,238,230,.97);color:var(--ink);padding:14px 44px;border-bottom:1px solid var(--line)}
 nav .lg{font:400 24px 'Fraunces',Georgia,serif;letter-spacing:.01em}
 nav ul{display:flex;gap:34px;list-style:none;font-size:13px}
 .res{border:1px solid currentColor;padding:9px 18px;border-radius:40px;font-size:13px}
@@ -30,7 +30,7 @@ nav ul{display:flex;gap:34px;list-style:none;font-size:13px}
 /* fly-through */
 .fly{height:420vh;position:relative}
 .fly .stick{position:sticky;top:0;height:100vh;overflow:hidden;background:#111}
-.fly .ly{position:absolute;inset:0;will-change:transform,opacity}
+.fly .ly{position:absolute;inset:0;will-change:transform,opacity;backface-visibility:hidden}.fly .stick{contain:layout paint}
 .fly .ly img{width:100%;height:100%;object-fit:cover}
 .fly .cap{position:absolute;left:44px;bottom:12vh;z-index:5;color:#fff;max-width:520px}
 .fly .cap small{font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.85}
@@ -143,9 +143,9 @@ footer{padding:60px 20px 30px}
 </section>
 
 <section class="int" id="int"><div class="eb">Interiors</div><h2>Stone, oak and linen. Nothing that shouts.</h2>
-<div class="ig"><figure class="a"><img src="img/living.webp" alt="Living room"><figcaption>Living room, floor 8 residence</figcaption></figure><figure><img src="img/bed.webp" alt="Bedroom"><figcaption>Principal bedroom</figcaption></figure><figure><img src="img/view.webp" alt="Terrace"><figcaption>Terrace</figcaption></figure></div></section>
+<div class="ig"><figure class="a"><img loading="lazy" decoding="async" src="img/living.webp" alt="Living room"><figcaption>Living room, floor 8 residence</figcaption></figure><figure><img loading="lazy" decoding="async" src="img/bed.webp" alt="Bedroom"><figcaption>Principal bedroom</figcaption></figure><figure><img loading="lazy" decoding="async" src="img/view.webp" alt="Terrace"><figcaption>Terrace</figcaption></figure></div></section>
 
-<section class="am"><img src="img/pool.webp" alt="Rooftop pool"><div class="c"><div class="eb">The twelfth floor</div><h2>A pool that ends where the sea begins.</h2><ul><li><span>Rooftop infinity pool</span><span>22 m</span></li><li><span>Private beach steps</span><span>Level 0</span></li><li><span>Residents' lounge and library</span><span>Level 1</span></li><li><span>Underground parking</span><span>2 per unit</span></li></ul></div></section>
+<section class="am"><img loading="lazy" decoding="async" src="img/pool.webp" alt="Rooftop pool"><div class="c"><div class="eb">The twelfth floor</div><h2>A pool that ends where the sea begins.</h2><ul><li><span>Rooftop infinity pool</span><span>22 m</span></li><li><span>Private beach steps</span><span>Level 0</span></li><li><span>Residents' lounge and library</span><span>Level 1</span></li><li><span>Underground parking</span><span>2 per unit</span></li></ul></div></section>
 
 <footer><h2>Walk the site with us.</h2><div class="b"><span>Sales gallery · Corniche, Alexandria · Daily 10 to 8</span><span>© 2026 Halyard Residences. Renders are illustrative.</span></div></footer>
 
@@ -194,10 +194,14 @@ rend();
 /* nav + fly */
 const nv=$('#nv'),fly=$('#fly'),L=[0,1,2,3].map(i=>$('#l'+i)),C=[0,1,2,3].map(i=>$('#c'+i)),P=[...$('#prog').children];
 const cl=(x,a,b)=>Math.max(0,Math.min(1,(x-a)/(b-a)));
-function tick(){nv.classList.toggle('solid',scrollY>innerHeight*.8);
-const r=fly.getBoundingClientRect(),p=cl(-r.top,0,r.height-innerHeight)*4;
+let pend=false,lastA=-1;
+function tick(){pend=false;nv.classList.toggle('solid',scrollY>innerHeight*.8);
+const r=fly.getBoundingClientRect();
+if(r.bottom>-50&&r.top<innerHeight+50){const p=cl(-r.top,0,r.height-innerHeight)*4;
 L.forEach((el,i)=>{const lp=p-i;let o=1,s=1;if(i>0)o=cl(lp,-.25,.15);if(i<3)o=Math.min(o,1-cl(lp,.85,1.1));
-s=1+Math.max(0,lp+.2)*.14;if(i>0&&lp<0)s=1.02;el.style.opacity=o;el.style.transform=`scale(${s.toFixed(3)})`;el.style.zIndex=i});
-const a=Math.min(3,Math.floor(p));C.forEach((c,i)=>c.classList.toggle('on',i===a&&r.top<=0&&r.bottom>innerHeight*.5));P.forEach((d,i)=>d.classList.toggle('on',i<=a))}
-addEventListener('scroll',tick,{passive:true});tick();
+s=1+Math.max(0,lp+.2)*.14;if(i>0&&lp<0)s=1.02;el.style.visibility=o<=.01?'hidden':'visible';el.style.opacity=o.toFixed(3);el.style.transform=`scale(${s.toFixed(3)}) translateZ(0)`;el.style.zIndex=i});
+const a=Math.min(3,Math.floor(p));if(a!==lastA){lastA=a;C.forEach((c,i)=>c.classList.toggle('on',i===a));P.forEach((d,i)=>d.classList.toggle('on',i<=a))}
+}}
+const req=()=>{if(!pend){pend=true;requestAnimationFrame(tick)}};
+addEventListener('scroll',req,{passive:true});tick();
 </script></body></html>
